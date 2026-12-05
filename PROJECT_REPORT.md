@@ -1,8 +1,8 @@
 # Mini Courier Planner
 ## Design and Analysis of Algorithms — Capstone Project
 
-**Student name:** Sameer Mishra  
-**Roll number:** 2501420044  
+**Student name:** Mandakani 
+**Roll number:** 2501420060  
 **Course:** Design and Analysis of Algorithms (DAA) — Capstone Project  
 **Submission date:** 2026-12-05  
 
@@ -28,11 +28,6 @@ The algorithm pipeline is:
 | Dijkstra | Correct shortest paths with non-negative road weights | O((V+E) log V) per source on a simple graph |
 | Nearest-neighbor TSP | Efficient approximate ordering without factorial enumeration | O(k²) after calculating distances |
 
-**Evidence (Phase 1):**
-- Parcel data output: [`screenshots/01_parcel_data.png`](screenshots/01_parcel_data.png)
-- Graph adjacency list output: [`screenshots/02_graph_design.png`](screenshots/02_graph_design.png)
-- System workflow diagram: [`screenshots/03_system_workflow.png`](screenshots/03_system_workflow.png)
-
 ## 3. Phase 2 — Package Prioritization and Box Filling
 
 Merge sort recursively splits the list, sorts each half, and merges by comparing `(deadline, -priority)`. Its output on `datasets/sample.json` is:
@@ -57,11 +52,6 @@ The algorithm backtracks through the 2D table to recover the chosen parcel IDs:
 
 The maximum priority is **220** and the vehicle uses all **16 / 16 kg** of capacity. Exhaustive search confirms this optimal value.
 
-**Evidence (Phase 2):**
-- Sorted parcel list: [`screenshots/04_sorting.png`](screenshots/04_sorting.png)
-- Dynamic Programming table: [`screenshots/05_dp_table.png`](screenshots/05_dp_table.png)
-- Selected parcels & packing result: [`screenshots/06_packing_result.png`](screenshots/06_packing_result.png)
-
 ## 4. Phase 3 — Route Maker and Graph Processing
 
 Dijkstra starts with the source distance set to `0` and every other distance set to infinity (`inf`). A min-heap (`heapq`) repeatedly pops the vertex with the smallest tentative distance. Edge relaxation updates neighbor distances when a shorter path is found, and `parents` pointers reconstruct physical road paths. Both distance and parent maps are cached for the depot and each required delivery stop (`[0, 1, 2, 3, 5, 6]`).
@@ -77,10 +67,6 @@ The nearest-neighbor heuristic starts at depot `0`, selects the closest unvisite
 - **Expanded physical road path:** `0 -> 3 -> 2 -> 1 -> 2 -> 5 -> 6 -> 3 -> 0`
 
 Each required customer location appears once in the planned delivery order, while the expanded road path can revisit intermediary nodes (`2`, `3`) when travelling along shortest paths. Nearest-neighbor is a greedy approximation and does not guarantee a globally optimal TSP tour.
-
-**Evidence (Phase 3):**
-- Dijkstra shortest paths & matrix: [`screenshots/07_dijkstra.png`](screenshots/07_dijkstra.png)
-- Final TSP route & expanded path: [`screenshots/08_tsp_route.png`](screenshots/08_tsp_route.png)
 
 ## 5. Phase 4 — Performance Testing and Optimization
 
@@ -107,18 +93,9 @@ Nine unit tests (`test_planner.py`) verify sorting order, optimal 2D packing, em
 
 Future improvements include **2-opt local search** for tour refinement, hard deadline constraints, multi-vehicle dispatch, and target-limited Dijkstra searches that stop early once all required stops are settled.
 
-**Evidence (Phase 4):**
-- Unit test suite (`python -m unittest -v`): [`screenshots/09_correctness_tests.png`](screenshots/09_correctness_tests.png)
-- Benchmark & brute-force console output: [`screenshots/10_performance_testing.png`](screenshots/10_performance_testing.png)
-- Scaling runtime chart: [`screenshots/11_runtime_chart.png`](screenshots/11_runtime_chart.png)
-- 400-parcel algorithm comparison chart: [`screenshots/12_comparison_chart.png`](screenshots/12_comparison_chart.png)
-
 ## 6. Phase 5 — Final Report and Demonstration
 
 The `main.py` program integrates Phases 1–3 and outputs the parcel/graph design, sorted parcels, DP table, optimal packing plan, shortest-path matrix, and approximate delivery tour. On `datasets/sample.json`, the planner selects 5 parcels (`16 / 16 kg`, priority `220`) and generates a closed route of length `39 units`.
-
-**Evidence (Phase 5):**
-- Full integrated execution (`python main.py`): [`screenshots/13_final_output.png`](screenshots/13_final_output.png)
 
 ## 7. Limitations and Conclusion
 
